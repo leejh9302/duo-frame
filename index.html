@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>듀오 프레임</title>
+<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/touch.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="듀오 프레임"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#1a1008"><link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="mobile.css"><script src="mob.js"></script><script src="ical.min.js"></script><script src="cal.js"></script></head><body>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<main class="stage" id="stage">
+ <section class="photo" id="photo" aria-label="사진 슬라이드">
+  <div class="slot" id="s0"><img class="bgi" alt=""><img class="fg" alt=""></div>
+  <div class="slot" id="s1"><img class="bgi" alt=""><img class="fg" alt=""></div>
+  <div class="empty" id="empty" hidden><p id="emsg">보여 줄 사진을 선택하세요.</p><button class="btn" id="pick2">사진 선택</button></div>
+ </section>
+ <div class="col">
+  <div class="clock" aria-label="현재 시간"><div id="ck">--:--</div></div>
+  <div class="box" id="boxMain"><div class="gl"></div><canvas id="cv" width="1140" height="1470" aria-label="대시보드"></canvas>
+   <div class="tl" role="group" aria-label="카드 창 조절"><button type="button" class="tl-zoom" aria-label="크기 줄이기" title="크기 줄이기 / 되돌리기"></button><button type="button" class="tl-x" aria-label="닫기(모든 카드를 아래로 내리기)" title="모든 카드 내리기"></button></div><div class="gos" id="gos"><button class="go" id="go">입력</button></div>
+   <button class="vbtn" id="bhide">요약</button></div>
+  <div class="box alt" id="boxAlt" hidden><div class="tl" role="group" aria-label="카드 창 조절"><button type="button" class="tl-zoom" aria-label="크기 줄이기" title="크기 줄이기 / 되돌리기"></button><button type="button" class="tl-x" aria-label="닫기(모든 카드를 아래로 내리기)" title="모든 카드 내리기"></button></div><div class="card">
+   <div class="ringwrap">
+    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff7a"/><stop offset="1" stop-color="#20e0a0"/></linearGradient>
+     <linearGradient id="rr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a8a"/><stop offset="1" stop-color="#ff3b3b"/></linearGradient></defs>
+     <circle class="rt" cx="60" cy="60" r="50"/><circle class="rf" id="aBar" cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/></svg>
+    <div class="rc"><b id="aRate">-</b><span>목표 달성률</span></div>
+   </div>
+   <div class="stats">
+    <div class="st"><span class="lb">직전 분기 대비</span><b id="aQ">-</b></div>
+    <div class="st"><span class="lb">직전 연도 대비</span><b id="aY">-</b></div>
+   </div>
+   <figure class="quote"><span class="qm" aria-hidden="true">“</span><blockquote id="aQuote"></blockquote><cite id="aAuth"></cite></figure>
+  </div><button class="vbtn" id="bshow">현황</button></div>
+  <div class="seg" id="segBar"><button id="bq">분기별</button><button id="by">연도별</button></div>
+  <section class="agenda" id="agenda" aria-label="오늘·내일 일정">
+   <button type="button" class="yc-open" id="ycopen" aria-label="월간 캘린더 열기" title="월간 캘린더">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="19" rx="4.5" fill="#fff"/><path d="M2 7.5C2 5 4 3 6.500 3h11C20 3 22 5 22 7.500V9H2z" fill="#1a73e8"/><text id="ycday" x="12" y="18.6" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1a73e8">1</text></svg>
+   </button>
+   <div class="agt" id="agt">오늘/내일 일정</div>
+   <ul class="agl" id="agl"><li class="mute">불러오는 중…</li></ul>
+   <button class="abtn agfab" id="cbtn">일정</button>
+  </section>
+  <div class="wrow">
+  <div class="weather" id="weather" aria-label="오늘 날씨">
+   <div class="wtop"><span id="wl"></span><select id="selCity" class="wcity" aria-label="날씨 지역"></select></div>
+   <div class="wbody">
+    <div class="wicons" id="wicons">
+     <svg id="i-sun" viewBox="0 0 48 48" aria-label="맑음"><circle cx="24" cy="24" r="8.5" fill="currentColor"/><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5"/></g></svg>
+     <svg id="i-cloud" viewBox="0 0 48 48" aria-label="구름"><path d="M14 36a8 8 0 0 1-.9-15.95A11 11 0 0 1 34.3 17.6 9.2 9.2 0 0 1 34 36z" fill="currentColor"/></svg>
+     <svg id="i-rain" viewBox="0 0 48 48" aria-label="비"><path d="M14 29a8 8 0 0 1-.9-15.95A11 11 0 0 1 34.3 10.6 9.2 9.2 0 0 1 34 29z" fill="currentColor"/><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M15 34l-2.5 7M24 34l-2.5 7M33 34l-2.5 7"/></g></svg>
+     <svg id="i-snow" viewBox="0 0 48 48" aria-label="눈"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 7v34M9.2 15.5l29.6 17M9.2 32.5l29.6-17"/><path d="M20 10l4 3.5 4-3.5M20 38l4-3.5 4 3.5M10.5 21.5l5.3-1 .3 5.3M37.5 26.5l-5.3 1-.3-5.3M10.5 26.5l5.3 1-.3-5.3M37.5 21.5l-5.3-1-.3 5.3" stroke-width="2.4"/></g><circle cx="24" cy="24" r="2.6" fill="currentColor"/><g class="spk" fill="#fff"><path class="s1" d="M40 5l1.3 3.2 3.2 1.3-3.2 1.3L40 14l-1.3-3.2-3.2-1.3 3.2-1.3z"/><path class="s2" d="M7 33l1 2.4 2.4 1-2.4 1L7 39.8l-1-2.4-2.4-1 2.4-1z"/><path class="s3" d="M41 36l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></svg>
+    </div>
+    <div class="wtemp"><div><small>최저</small><b id="tmin">--°</b></div><div><small>최고</small><b id="tmax">--°</b></div><div><small>현재</small><b id="tnow">--°</b></div></div>
+   </div>
+  </div>
+  <div class="weather dday" id="dday" aria-label="D-day">
+   <div class="wtop"><b class="ddd" id="ddd">--</b><span class="ddn" id="ddn"></span></div>
+   <div class="ddt"><span id="ddtt">구글 캘린더를 연결하세요</span><i id="dde"></i></div>
+  </div>
+  </div>
+  <button type="button" id="fbtn" aria-label="자산 대시보드로 뒤집기"></button>
+  <div class="dock" id="dock" hidden title="누르면 원래 위치로"><span class="dv" id="dockv">-</span><div class="tl" role="group" aria-label="카드 창 조절"><button type="button" class="tl-zoom" aria-label="크기 줄이기" title="크기 줄이기 / 되돌리기"></button><button type="button" class="tl-x" aria-label="닫기(모든 카드를 아래로 내리기)" title="모든 카드 내리기"></button></div></div>
+ </div>
+</main>
+<div class="modal" id="setmodal" hidden>
+ <div class="mbox set" role="dialog" aria-label="설정">
+  <div class="shead"><h2>설정</h2><button type="button" id="setx" aria-label="닫기">✕</button></div>
+  <h3>화면</h3>
+  <div class="srow"><span>야간 모드</span><input type="checkbox" id="setnight" aria-label="야간 모드"></div>
+  <div class="srow"><span>야간 시간</span><span><select id="setns" aria-label="시작"><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option><option value="0">00:00</option><option value="1">01:00</option></select> ~ <select id="setne" aria-label="끝"><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option></select></span></div>
+  <div class="srow"><span>자동 전환 대기</span><span class="mins"><select id="setidle" aria-label="야간 모드 전환 대기"><option value="1">1분</option><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option><option value="60">60분</option><option value="c">직접 입력</option></select><span id="setidlew" hidden><input type="number" id="setidlen" min="1" max="1440" step="1" inputmode="numeric" aria-label="야간 모드 전환 대기 직접 입력(분)">분</span></span></div>
+  <div class="srow winonly"><span>전체화면</span><button type="button" id="fs">켜기 / 끄기</button></div>
+  <h3>사진</h3>
+  <div class="srow"><span>액자 사진 <small id="info"></small></span><button type="button" id="pick">사진 선택</button></div>
+  <div class="srow"><span>배경</span><button type="button" id="bgsel">배경 선택</button></div>
+  <div class="srow"><span>사진 전환</span><span class="mins"><select id="selSlide" aria-label="사진 전환"><option value="1">1분</option><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option><option value="60">60분</option><option value="c">직접 입력</option></select><span id="selSlidew" hidden><input type="number" id="selSliden" min="1" max="1440" step="1" inputmode="numeric" aria-label="사진 전환 직접 입력(분)">분</span></span></div>
+  <h3>연동</h3>
+  <div class="srow"><span>구글 캘린더</span><button type="button" id="setcal">연결 설정</button></div>
+  <div class="srow"><span>날씨 지역</span><select id="setcity" aria-label="날씨 지역"></select></div>
+  <h3>앱</h3>
+  <div class="srow winonly"><span>윈도우 시작 시 실행</span><input type="checkbox" id="setauto" aria-label="윈도우 시작 시 실행"></div>
+  <div class="srow"><span>버전 <small id="setver"></small> <small id="setup" aria-live="polite"></small></span><button type="button" id="setchk" class="winonly">업데이트 확인</button></div>
+ </div>
+</div>
+<div class="modal" id="bgmodal" hidden>
+ <div class="mbox bgbox" role="dialog" aria-modal="true" aria-labelledby="bgh">
+  <h2 id="bgh">배경 선택</h2>
+  <div class="bgtabs" id="bgtabs"><button data-m="auto">기본</button><button data-m="photo">사진</button><button data-m="color">단색</button></div>
+  <div class="bgpane" data-p="auto"><p class="sub">선택한 사진이 흐리게 배경으로 깔리고 3시간마다 바뀝니다.</p></div>
+  <div class="bgpane" data-p="photo">
+   <div class="bgprev" id="bgprev"><span>사진을 선택하세요</span></div>
+   <div class="row"><button class="primary" id="bgfilebtn">사진 한 장 고르기</button></div>
+   <label class="bgsl">블러 <input type="range" id="bgblur" min="0" max="100" step="1" value="60"><b id="bgbv">60%</b></label>
+   <p class="sub">0%는 원본 그대로, 100%는 가장 흐리게 표시됩니다.</p>
+  </div>
+  <div class="bgpane" data-p="color"><div class="bgsw" id="bgsw"></div></div>
+  <div class="row"><button class="primary" id="bgok">확인</button></div>
+  <input type="file" id="bgfile" accept="image/*" hidden>
+ </div>
+</div>
+<div class="modal upm" id="upmodal" hidden>
+ <div class="mbox" role="alertdialog" aria-modal="true" aria-labelledby="uph">
+  <h2 id="uph">업데이트</h2>
+  <p id="upmsg">듀오 프레임 업데이트 버전이 있습니다. 업데이트 하시겠습니까?</p>
+  <p class="sub" id="upver"></p>
+  <div class="row"><button class="primary" id="upyes">예</button><button class="ghost" id="upno">아니요</button></div>
+ </div>
+</div>
+<div class="modal" id="ycal" hidden>
+ <div class="yc-sheet" role="dialog" aria-modal="true" aria-labelledby="ycyear">
+  <div class="yc-head">
+   <button type="button" class="yc-ic" data-r="prev" aria-label="이전 달">‹</button>
+   <div class="yc-title"><h2 id="ycyear" data-r="year"></h2></div>
+   <button type="button" class="yc-ic" data-r="next" aria-label="다음 달">›</button>
+   <span class="yc-sp"></span>
+   <button type="button" class="yc-today" data-r="back" hidden>달력</button>
+   <button type="button" class="yc-ic" data-r="x" aria-label="닫기">✕</button>
+  </div>
+  <p class="yc-msg" data-r="msg" hidden></p>
+  <div class="yc-body" data-r="month"><div class="yc-wk" data-r="wk"></div><div class="yc-grid" data-r="grid"></div></div>
+ </div>
+</div>
+<div id="wbar" role="toolbar" aria-label="창 조절" hidden><button type="button" data-w="min">— <span>최소화</span></button><button type="button" data-w="exit">❐ <span>창 모드</span></button><button type="button" data-w="close">✕ <span>닫기</span></button></div>
+<div id="night" hidden aria-label="야간 모드"><div id="nbox"><div id="nck"></div><div id="ndate"></div><div id="nwx"></div><div id="nev"></div></div></div>
+<div class="modal" id="tmodal" hidden>
+ <div class="mbox tbox" role="alertdialog" aria-modal="true" aria-labelledby="th">
+  <button class="abtn tin" id="abtn">입력</button>
+  <h2 id="th">내일 일정</h2>
+  <p class="sub" id="td"></p>
+  <ul class="agpl" id="tl"></ul>
+  <div class="row"><button class="primary" id="tok">확인</button></div>
+ </div>
+</div>
+<div class="modal" id="cnmodal" hidden>
+ <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="cnh">
+  <h2 id="cnh">구글 캘린더 연결</h2>
+  <p class="sub">두 분이 함께 쓰는 캘린더의 오늘 일정이 화면에 표시됩니다. (읽기만 합니다)</p>
+  <label for="cnurl">비공개 주소 (iCal 형식)</label><input type="text" id="cnurl" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics">
+  <div class="row"><button class="primary" id="cnsave">연결</button><button class="ghost" id="cnoff">연결 해제</button><button class="ghost" id="cnclose">닫기</button></div>
+  <p class="mempty" id="cnstat" style="margin-top:12px"></p>
+  <p class="mempty">주소 찾는 법: PC에서 구글 캘린더 → 설정(톱니바퀴) → 왼쪽에서 해당 캘린더 선택 → 「캘린더 통합」 → 「비공개 주소(iCal 형식)」 복사. 이 주소는 비밀번호와 같으니 다른 사람에게 알려 주지 마세요.</p>
+ </div>
+</div>
+<div class="modal" id="smodal" hidden>
+ <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <h2 id="sh">입력</h2>
+  <p class="sub">값을 직접 고치거나, 구글 시트와 연결해 두 분이 함께 고칠 수 있습니다.</p>
+  <a class="primary mlink" id="mmanual" href="input.html">수동입력</a>
+  <hr>
+  <label for="surl">구글 시트 주소 (바꾼 값이 1분 안에 화면에 반영됩니다)</label><input type="text" id="surl" placeholder="https://docs.google.com/spreadsheets/d/…">
+  <div class="row"><button class="primary" id="ssave">연결</button><button class="ghost" id="soff">연결 해제</button><button class="ghost" id="sclose">닫기</button></div>
+  <p class="mempty" id="sstat" style="margin-top:12px"></p>
+  <p class="mempty">시트 이름은 「분기별 자산」이어야 합니다. 첫 줄은 A1에 '분기', B1·C1에 두 사람의 이름(예: 은화, 준혁)을 적고, 둘째 줄부터 분기 이름·첫 번째 사람·두 번째 사람 순서로 A~C열에 적습니다. B1·C1의 이름을 바꾸면 화면의 모든 이름이 1분 안에 따라 바뀝니다. 연도별 값은 각 해 4분기 기준으로 자동 계산됩니다. 공유는 「링크가 있는 모든 사용자 - 뷰어」로 해 주세요.</p>
+ </div>
+</div>
+<div class="ctl" id="ctl"><button type="button" class="gear" id="gear" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+<script src="common.js"></script>
+<script>
+let cardMode='full';   // 실행하면 항상 큰 화면(막대그래프·오늘/내일 일정·날씨·디데이)으로 시작
+let prevMode='full';try{prevMode=localStorage.getItem('w-card-prev')||'full'}catch(e){}
+if(!['full','half'].includes(prevMode))prevMode='full';
+function render(){
+ const half=cardMode==='half';
+ draw($('cv'),S.mode,Math.min(S.sel,3),3,{transparent:true,compact:half});
+ $('gos').hidden=half;
+ if(!half)$('gos').style.left=`calc(${$('cv')._totRight/380*100}% + 10px)`;
+ $('bq').classList.toggle('on',S.mode==='q');$('by').classList.toggle('on',S.mode==='y');
+}
+$('bq').onclick=()=>{update(s=>{s.mode='q';s.sel=3});render()};
+$('by').onclick=()=>{update(s=>{s.mode='y';s.sel=3});render()};
+$('cv').addEventListener('click',e=>{const cv=$('cv'),g=cv._groups,r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W;
+ const i=Math.floor((x-g.L)/g.gw);if(i>=0&&i<g.n){update(s=>{s.sel=i});render()}});
+window.addEventListener('storage',e=>{if(e.key===KEY){S=load();render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){S=load();render()}});
+render();
+
+/* ===== 디지털 시계 ===== */
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=new Date();
+ $('ck').innerHTML=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+ const day=d.getDate();if(typeof lastDay!=='undefined'&&day!==lastDay){lastDay=day;loadWeather();if(typeof loadAgenda==="function")loadAgenda()}}
+let lastDay=new Date().getDate();
+tick();setInterval(tick,5000);
+/* ===== 오늘 날씨 (Open-Meteo, 인터넷 연결 필요) ===== */
+const CITIES={'서울':[37.5665,126.978],'경기':[37.4138,127.5183],'고양':[37.6584,126.8320],'인천':[37.4563,126.7052],'수원':[37.2636,127.0286],'춘천':[37.8813,127.7298],'강릉':[37.7519,128.8761],
+ '대전':[36.3504,127.3845],'세종':[36.48,127.289],'청주':[36.6424,127.489],'전주':[35.8242,127.148],'광주':[35.1595,126.8526],
+ '대구':[35.8714,128.6014],'포항':[36.019,129.3435],'울산':[35.5384,129.3114],'부산':[35.1796,129.0756],'창원':[35.2281,128.6811],'제주':[33.4996,126.5312]};
+const WCLR={sun:'#ffc83d',cloud:'#e9eff6',rain:'#8ec5ff',snow:'#d8f0ff'};
+function wKind(c){
+ if(c===0||c===1)return['sun','맑음'];
+ if(c===2||c===3||c===45||c===48)return['cloud',c===2?'구름 조금':'흐림'];
+ if(c>=71&&c<=77||c===85||c===86)return['snow','눈'];
+ return['rain','비'];
+}
+const tfmt=v=>(Math.round(v)<0?'-':'')+Math.abs(Math.round(v))+'°';
+function renderWeather(code,tmin,tmax,tnow){
+ ['sun','cloud','rain','snow'].forEach(k=>{const el=$('i-'+k);el.style.color='#fff';el.style.opacity='.28';el.classList.remove('on')});
+ if(code==null){$('wl').textContent='날씨 정보 없음';$('tmin').textContent=$('tmax').textContent=$('tnow').textContent='--°';return}
+ const [k,label]=wKind(code);const el=$('i-'+k);el.style.color=WCLR[k];el.style.opacity='1';el.classList.add('on');
+ $('wl').textContent=label;$('tmin').textContent=tfmt(tmin);$('tmax').textContent=tfmt(tmax);$('tnow').textContent=tnow!=null?tfmt(tnow):'--°';
+}
+/* 현재 위치(선택 지역)의 실시간 날씨를 1시간마다 가져옴. 실패하면 5분 뒤 다시 시도 */
+let wLast=0,wRetry=null;
+async function loadWeather(){
+ clearTimeout(wRetry);
+ const [la,lo]=CITIES[cfg.city]||CITIES['서울'];
+ try{
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=weather_code,temperature_2m&daily=temperature_2m_max,temperature_2m_min&hourly=temperature_2m,precipitation_probability&timezone=Asia%2FSeoul&forecast_days=2`,{signal:ctl.signal,cache:'no-store'});
+  clearTimeout(to);
+  const j=await r.json(),c=j.current,d=j.daily;
+  if(!c||c.weather_code==null)throw new Error('no data');
+  renderWeather(c.weather_code,d.temperature_2m_min[0],d.temperature_2m_max[0],c.temperature_2m);wLast=Date.now();
+ }catch(e){
+  if(Date.now()-wLast>3*3600e3){renderWeather(null)}   // 3시간 넘게 못 가져오면 오래된 정보를 보여주지 않음
+  wRetry=setTimeout(loadWeather,5*60000);
+ }
+}
+/* D-day: 구글 캘린더의 종일 일정(생일·기념일·여행 등) 중 앞으로 다가오는 일정, 3초마다 넘김 */
+const DD_KEY=/생일|기념일|여행|결혼|휴가|돌잔치|출산|이사|해외|디데이|d-?day|anniversary|birthday|trip|vacation/i;
+const DD_EMO=[[/결혼\s*기념|기념일.*결혼|anniversary/i,'💑'],[/프러포즈|청혼|약혼/,'💍'],[/결혼|웨딩|혼인|wedding/i,'💒'],[/신혼/,'💞'],[/생일|birthday/i,'🎂'],[/여행|trip|투어/i,'✈️'],[/휴가|바캉스|vacation|캠핑|리조트/i,'🏖️'],[/해외/,'🌏'],[/출산|임신|태어|아기|베이비/,'👶'],[/돌잔치|돌잡이|백일/,'🎈'],[/이사|입주|집들이/,'🏠'],[/졸업/,'🎓'],[/입학|개학/,'🎒'],[/크리스마스|christmas/i,'🎄'],[/설날|추석|명절/,'🏮'],[/병원|치과|검진|진료/,'🏥'],[/식사|저녁|점심|브런치|약속|파티/,'🍽️'],[/기념일/,'🎉']];
+function ddEmoji(t){for(const[r,e]of DD_EMO)if(r.test(t))return e;return '📌'}
+let ddItems=[],ddIdx=0,ddState='';
+function ddDiff(s){const[y,m,d]=s.split('-').map(Number),n=new Date();return Math.round((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function renderDday(){
+ const set=(d,t,s,n,e)=>{$('ddd').textContent=d;$('ddtt').textContent=t;$('dde').textContent=e||'';$('ddn').textContent=s||''};
+ if(!ddItems.length){set('--',ddState==='off'?'구글 캘린더를 연결하세요':ddState==='wait'?'캘린더 불러오는 중…':ddState==='err'?'캘린더를 읽을 수 없습니다':'다가오는 D-day 없음','','');return}
+ const it=ddItems[ddIdx%ddItems.length],n=ddDiff(it.date),p=it.date.split('-');
+ set(n===0?'D-Day':'D-'+n,it.title,(+p[1])+'/'+(+p[2]),(ddIdx%ddItems.length+1)+'/'+ddItems.length,ddEmoji(it.title));
+}
+let ddTimer=0;
+async function loadDday(){
+ clearTimeout(ddTimer);let next=10*60000;
+ try{
+  const n=new Date(),f=ymd(n),e=new Date(n);e.setDate(e.getDate()+365);
+  const r=await fetch('/api/cal?from='+f+'&to='+ymd(e),{cache:'no-store'});const j=await r.json();
+  if(!j.connected){ddState='off';ddItems=[];renderDday();next=30000}
+  else if(!j.ok){ddState=j.err?'err':'wait';ddItems=[];renderDday();next=j.err?60000:3000}   // 아직 불러오는 중이면 3초 뒤 다시 확인
+  else{
+   const seen={},out=[];
+   for(const it of (j.items||[])){if(!(it.allday||DD_KEY.test(it.title)))continue;if(seen[it.title])continue;seen[it.title]=1;out.push(it);if(out.length>=10)break}
+   ddState='';ddItems=out;if(ddIdx>=out.length)ddIdx=0;renderDday();
+  }
+ }catch(e){ddState='wait';next=5000}
+ ddTimer=setTimeout(loadDday,next);
+}
+renderWeather(null);renderDday();setTimeout(loadDday,0);
+setInterval(loadWeather,60*60000);
+setInterval(()=>{if(ddItems.length<2)return;const c=$('dday');c.classList.add('fl');setTimeout(()=>{ddIdx++;renderDday();c.classList.remove('fl')},180)},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-wLast>60*60000)loadWeather()});
+
+/* ===== 사진 슬라이드 ===== */
+const SET_KEY='w-set';
+let cfg={slide:300,city:'서울'};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(SET_KEY)||'{}'))}catch(e){}
+if(!(cfg.slide>=60))cfg.slide=60;
+delete cfg.swap;   // 좌우 교체 기능 제거: 대시보드는 항상 오른쪽
+
+$('selCity').innerHTML=Object.keys(CITIES).map(n=>`<option>${n}</option>`).join('');$('selCity').value=CITIES[cfg.city]?cfg.city:'서울';
+function saveCfg(){try{localStorage.setItem(SET_KEY,JSON.stringify(cfg))}catch(e){}}
+let count=0,lver=-1,bag=[],last=-1,slot=0,timer=null,loaded=false,folderName='';
+async function refreshList(){
+ try{const j=await (await fetch('/api/list',{cache:'no-store'})).json();
+  count=j.count;folderName=j.folder;if(j.ver!==lver){lver=j.ver;bag=[]}
+  loaded=true;updateEmpty(j.set);$('info').textContent=j.set?`${folderName} · ${count}장`:''}catch(e){}
+}
+function updateEmpty(isSet){
+ const em=$('empty');
+ if(!isSet){em.hidden=false;$('emsg').textContent='보여 줄 사진을 선택하세요.'}
+ else if(count===0){em.hidden=false;$('emsg').textContent='사진이 없습니다. 다시 선택하세요.'}
+ else em.hidden=true;
+}
+function nextIndex(){
+ if(!bag.length){
+  bag=[...Array(count).keys()];
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+  if(bag.length>1&&bag[bag.length-1]===last){[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}
+ }
+ return bag.pop();
+}
+function show(){
+ clearTimeout(timer);
+ if(count===0){timer=setTimeout(async()=>{await refreshList();show()},5000);return}
+ const i=nextIndex();last=i;
+ const url=__photoURL(i,false),small=__photoURL(i,true);
+ const pre=new Image();
+ pre.onload=()=>{
+  const nxt=1-slot,el=$('s'+nxt);
+  const bg=el.querySelector('.bgi'),fg=el.querySelector('.fg');
+  bg.style.visibility='';bg.onerror=()=>{bg.style.visibility='hidden'};
+  bg.src=small;fg.src=url;
+  // 그림을 미리 해독해 둔 뒤 전환해서, 전환 순간 화면이 멈칫하지 않게 한다
+  Promise.all([fg.decode(),bg.decode()].map(p=>p.catch(()=>{}))).then(()=>{
+   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+   $('s'+slot).classList.remove('on');slot=nxt;
+   timer=setTimeout(show,cfg.slide*1000);
+  });
+ };
+ pre.onerror=()=>{timer=setTimeout(show,1500)};
+ pre.src=url;
+}
+async function pickFolder(){
+ $('pick').disabled=$('pick2').disabled=true;
+ try{await fetch('/api/pick',{method:'POST',headers:{'X-W':'1'}});await refreshList();bag=[];show()}catch(e){}
+ $('pick').disabled=$('pick2').disabled=false;
+}
+window.addEventListener('slidechange',()=>show());
+$('pick').onclick=pickFolder;$('pick2').onclick=pickFolder;
+$('selCity').onchange=e=>{cfg.city=e.target.value;saveCfg();loadWeather()};
+$('fs').onclick=async()=>{
+ if(document.fullscreenElement){document.exitFullscreen();return}
+ $('setmodal').hidden=true;
+ try{const j=await (await fetch('/api/fullscreen',{method:'POST',headers:{'X-W':'1'}})).json();if(j.ok)return}catch(e){}
+ document.documentElement.requestFullscreen().catch(()=>{});   // Windows 가 아니거나 창을 못 찾은 경우
+};
+
+/* ===== 번인 방지: 화면 미세 이동 ===== */
+const stage=$('stage');
+function drift(){ // 1분마다 화면 전체를 사방 몇 픽셀 이동
+ const r=()=>Math.round((Math.random()*2-1)*8);
+ stage.style.transform=`translate(${r()}px,${r()}px)`;
+ $('ctl').style.transform=`translate(${r()}px,${r()}px)`;   // 항상 보이는 톱니바퀴도 함께 이동(번인 방지)
+}
+setInterval(drift,60000);
+/* 설정 바: 마우스를 움직이면 5초간 표시, 가만히 있으면 숨김(마우스 커서도 숨김) */
+let idleT=null;const ctl=$('ctl');
+function wake(){ctl.classList.add('show');document.body.classList.remove('idle');clearTimeout(idleT);
+ idleT=setTimeout(()=>{ctl.classList.remove('show');document.body.classList.add('idle')},5000)}
+['mousemove','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,wake,{passive:true}));
+wake();
+/* 시작 */
+loadWeather();
+
+
+/* ===== 숨기기 / 현황 전환 + 오늘의 잠언 ===== */
+const QUOTES=[
+['너 자신을 알라.','소크라테스'],
+['검토되지 않은 삶은 살 가치가 없다.','소크라테스'],
+['시작은 일에서 가장 중요한 부분이다.','플라톤'],
+['행복은 우리 자신에게 달려 있다.','아리스토텔레스'],
+['배우고 때때로 익히면 또한 기쁘지 아니한가.','공자'],
+['세 사람이 길을 가면 그 안에 반드시 나의 스승이 있다.','공자'],
+['하늘이 큰 임무를 내리려 할 때는, 먼저 그 마음을 괴롭게 한다.','맹자'],
+['천 리 길도 한 걸음부터 시작된다.','노자'],
+['남을 아는 사람은 지혜롭고, 자기를 아는 사람은 밝다.','노자'],
+['천 개의 초에 하나의 촛불로 불을 붙여도 촛불의 수명은 줄지 않는다. 행복도 나눈다고 줄지 않는다.','부처'],
+['어려워서 감히 하지 못하는 것이 아니라, 감히 하지 않기에 어려운 것이다.','세네카'],
+['우리를 괴롭히는 것은 사건이 아니라, 그것에 대한 우리의 생각이다.','에픽테토스'],
+['우리의 삶은 우리의 생각이 만든다.','마르쿠스 아우렐리우스'],
+['감사는 가장 큰 덕일 뿐 아니라, 모든 덕의 어머니다.','키케로'],
+['단순함은 궁극의 정교함이다.','레오나르도 다 빈치'],
+['우리의 의심은 배반자다. 시도하기를 두려워하게 하여, 얻을 수 있는 것을 잃게 만든다.','윌리엄 셰익스피어'],
+['인간은 노력하는 한 방황한다.','요한 볼프강 폰 괴테'],
+['일은 우리에게서 세 가지 큰 악을 멀리해 준다. 권태와 악덕과 궁핍이다.','볼테르'],
+['인간은 생각하는 갈대다.','블레즈 파스칼'],
+['나는 생각한다, 고로 존재한다.','르네 데카르트'],
+['내 위에는 별이 빛나는 하늘이, 내 안에는 도덕 법칙이 있다.','임마누엘 칸트'],
+['나를 죽이지 못하는 것은 나를 더 강하게 만든다.','프리드리히 니체'],
+['모든 사람은 세상을 바꾸려 하지만, 스스로 변하려 하는 사람은 없다.','레프 톨스토이'],
+['미래는 여러 이름을 가졌다. 약한 자에게는 불가능, 겁 많은 자에게는 미지, 용감한 자에게는 기회다.','빅토르 위고'],
+['겨울 한가운데서, 나는 내 안에 불굴의 여름이 있음을 깨달았다.','알베르 카뮈'],
+['가장 중요한 것은 눈에 보이지 않는단다.','생텍쥐페리'],
+['사랑은 서로를 마주 보는 것이 아니라, 함께 같은 방향을 바라보는 것이다.','생텍쥐페리'],
+['행복은 생각과 말과 행동이 조화를 이룰 때 찾아온다.','마하트마 간디'],
+['나는 천천히 걷는 사람이지만, 결코 뒤로 걷지는 않는다.','에이브러햄 링컨'],
+['작은 구멍 하나가 큰 배를 가라앉힌다. 작은 일을 소홀히 하지 마라.','벤저민 프랭클린'],
+['오늘 할 수 있는 일을 내일로 미루지 마라.','벤저민 프랭클린'],
+['배움에 투자하는 것이 가장 큰 이자를 준다.','벤저민 프랭클린'],
+['결혼 전에는 눈을 크게 뜨고, 결혼 후에는 반쯤 감아라.','벤저민 프랭클린'],
+['열심히 일할수록 운이 더 좋아진다.','토머스 제퍼슨'],
+['우리가 두려워해야 할 유일한 것은 두려움 그 자체다.','프랭클린 D. 루스벨트'],
+['할 수 있다고 믿으면, 이미 절반은 온 것이다.','시어도어 루스벨트'],
+['결코, 결코, 결코 포기하지 마라.','윈스턴 처칠'],
+['전체 계단이 보이지 않아도, 첫걸음을 내디뎌라.','마틴 루터 킹'],
+['어둠은 어둠을 몰아낼 수 없다. 오직 빛만이 할 수 있다.','마틴 루터 킹'],
+['해내기 전까지는 언제나 불가능해 보이는 법이다.','넬슨 만델라'],
+['상상력은 지식보다 중요하다.','알베르트 아인슈타인'],
+['중요한 것은 질문을 멈추지 않는 것이다.','알베르트 아인슈타인'],
+['내가 더 멀리 보았다면, 그것은 거인들의 어깨 위에 서 있었기 때문이다.','아이작 뉴턴'],
+['우주는 수학이라는 언어로 쓰여 있다.','갈릴레오 갈릴레이'],
+['천재는 1%의 영감과 99%의 노력으로 이루어진다.','토머스 에디슨'],
+['나는 실패한 것이 아니다. 효과가 없는 방법 1만 가지를 찾아냈을 뿐이다.','토머스 에디슨'],
+['삶에서 두려워할 것은 아무것도 없다. 이해해야 할 것이 있을 뿐이다.','마리 퀴리'],
+['계속 갈망하라. 계속 우직하게 나아가라.','스티브 잡스'],
+['혼자서는 작은 일밖에 못 하지만, 함께하면 많은 일을 할 수 있다.','헬렌 켈러'],
+['세상에서 가장 아름다운 것은 보거나 만질 수 없고, 오직 마음으로 느낄 수 있다.','헬렌 켈러'],
+['낙관주의는 성취로 이끄는 믿음이다.','헬렌 켈러'],
+['인생은 과감한 모험이거나, 아무것도 아니다.','헬렌 켈러'],
+['세상에는 고난이 가득하지만, 그것을 이겨내는 일 또한 가득하다.','헬렌 켈러'],
+['작은 일을 큰 사랑으로 하라.','마더 테레사'],
+['모범을 보이는 것은 남에게 영향을 주는 방법 중 하나가 아니라, 유일한 방법이다.','알베르트 슈바이처'],
+['아무도 베풀어서 가난해진 적은 없다.','안네 프랑크'],
+['우리 세대의 가장 위대한 발견은, 마음가짐을 바꾸면 삶이 바뀐다는 것이다.','윌리엄 제임스'],
+['친구를 얻는 유일한 방법은 스스로 친구가 되는 것이다.','랄프 왈도 에머슨'],
+['꿈을 향해 자신 있게 나아가고, 상상한 삶을 살려고 노력하라.','헨리 데이비드 소로'],
+['앞서 가는 비결은 시작하는 것이다.','마크 트웨인'],
+['인간은 파괴될 수는 있어도 패배할 수는 없다.','어니스트 헤밍웨이'],
+['인생은 가까이서 보면 비극이지만, 멀리서 보면 희극이다.','찰리 채플린'],
+['꿈을 꿀 수 있다면, 이룰 수도 있다.','월트 디즈니'],
+['함께 모이는 것은 시작이고, 함께 머무르는 것은 발전이며, 함께 일하는 것은 성공이다.','헨리 포드'],
+['오늘 누군가 그늘 아래 앉아 있는 것은, 오래전 누군가 나무를 심었기 때문이다.','워런 버핏'],
+['필사즉생 필생즉사. 죽고자 하면 살 것이요, 살고자 하면 죽을 것이다.','이순신'],
+['하루라도 책을 읽지 않으면 입안에 가시가 돋는다.','안중근'],
+['나는 우리나라가 세계에서 가장 아름다운 나라가 되기를 원한다.','김구'],
+['고난을 뚫고 환희로.','루트비히 판 베토벤'],
+];
+/* 하루에 하나, 무작위 순서: 한 바퀴를 다 돌 때까지 같은 문구가 반복되지 않음 */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function order(cycle){const a=[...QUOTES.keys()],r=rng(cycle*7919+13);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const sgn=n=>(n>0?'▲ +':n<0?'▼ −':'')+num(Math.abs(n));
+function delta(rows){
+ if(!rows||rows.length<2)return {t:'-',c:''};
+ const f=r=>(+r[1]||0)+(+r[2]||0),d=f(rows[rows.length-1])-f(rows[rows.length-2]);
+ return {t:sgn(d),c:d>0?'up':d<0?'dn':''};
+}
+function todayQuote(){
+ const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000),N=QUOTES.length;
+ const cyc=Math.floor(n/N),pos=n%N;let o=order(cyc);
+ if(pos===0&&cyc>0){const prev=order(cyc-1)[N-1];if(o[0]===prev){[o[0],o[1]]=[o[1],o[0]]}}   // 바퀴가 바뀔 때 어제와 같은 문구 방지
+ return QUOTES[o[pos]];
+}
+function renderAlt(){
+ S=load();
+ const q=S.q||[],last=q[q.length-1],tot=last?(+last[1]||0)+(+last[2]||0):0,goal=+S.goal||30000;
+ const r=Math.max(0,tot/goal*100);
+ $('aRate').textContent=r.toFixed(1)+'%';$('aBar').style.strokeDashoffset=String(314.16*(1-Math.min(100,r)/100));
+ const a=delta(S.q),b=delta(S.y);
+ const dn=a.c==='dn';   // 직전 분기보다 줄었으면 빨강, 늘었거나 같으면 초록 (링·두 증감액 모두)
+ $('aQ').textContent=a.t;$('aY').textContent=b.t;
+ $('aY').className=b.c==='dn'?'dn':'up';   // 직전 연도 대비는 자기 증감에 따라 (증가 초록, 감소 빨강)
+ $('boxAlt').classList.toggle('neg',dn);
+ const [t,w]=todayQuote();$('aQuote').textContent=t;$('aAuth').textContent='— '+w;
+}
+let altOn=false;
+/* ===== 카드 창 조절 (최소화 / 크기 줄이기) ===== */
+const AGBASE=129;   // 일정 카드 기본 높이(px)
+function dockText(){$('dockv').textContent='카드 열기'}
+let agH=0;
+function layoutAgenda(){
+ const col=document.querySelector('.col');if(!col)return;
+ const full=col.clientWidth*1.04*526/380;let d=0;
+ if(cardMode==='half')d=full/2;
+ 
+ const h=Math.round(AGBASE+d);
+ if(h!==agH){agH=h;$('agenda').style.height=h+'px';try{renderAgenda()}catch(e){}}
+}
+function applyCard(save){
+ const half=cardMode==='half',closed=cardMode==='closed';
+ document.querySelector('.col').classList.toggle('closed',closed);
+ $('agenda').hidden=closed;document.querySelector('.wrow').hidden=closed;
+ $('boxMain').classList.toggle('half',half);$('boxAlt').classList.toggle('half',half);
+ $('dock').hidden=!closed;$('segBar').hidden=closed;
+ $('boxMain').hidden=closed||altOn;$('boxAlt').hidden=closed||!altOn;
+ if(closed)dockText();
+ if(altOn)renderAlt();else render();
+ layoutAgenda();
+ $('agt').textContent=cardMode==='half'?'이번주 일정':'오늘/내일 일정';$('agenda').setAttribute('aria-label',cardMode==='half'?'이번 주 일정':'오늘·내일 일정');
+ if(save)try{localStorage.setItem('w-card',cardMode);localStorage.setItem('w-card-prev',prevMode)}catch(e){}
+ if(typeof loadAgenda==='function'&&window.__agLoaded)loadAgenda();
+ try{fitCol()}catch(e){}
+}
+function setView(alt,save){
+ altOn=alt;$('segBar').style.visibility=alt?'hidden':'visible';
+ applyCard(false);
+ if(save)try{localStorage.setItem('w-view',alt?'alt':'main')}catch(e){}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.tl button');
+ if(b){
+  if(cardMode==='closed'){reopenAll();return}
+  if(b.classList.contains('tl-x')){closeAll();return}
+  if(b.classList.contains('tl-zoom'))cardMode=cardMode==='half'?'full':'half';
+  else return;
+  applyCard(true);return}
+ if(e.target.closest&&e.target.closest('#dock')){if(cardMode==='closed')reopenAll()}
+});
+function closeAll(){
+ if(cardMode==='closed')return;
+ prevMode=cardMode;
+ const col=document.querySelector('.col');col.classList.add('closing');
+ setTimeout(()=>{col.classList.remove('closing');cardMode='closed';applyCard(true);col.classList.add('opening');setTimeout(()=>col.classList.remove('opening'),420)},360);
+}
+function reopenAll(){
+ cardMode=prevMode||'full';applyCard(true);
+ const col=document.querySelector('.col');col.classList.add('opening');setTimeout(()=>col.classList.remove('opening'),420);
+}
+$('bhide').onclick=()=>setView(true,true);
+$('bshow').onclick=()=>setView(false,true);
+window.addEventListener('storage',e=>{if(e.key===KEY&&altOn)renderAlt()});
+setInterval(()=>{if(altOn)renderAlt()},60000);   // 자정이 지나면 잠언이 바뀜
+applyCard(false);
+
+/* 폰 가로: 초록 버튼 = 카드 앞(자산)·뒤(시계·일정·날씨·D-day) 뒤집기 */
+const flipMQ=matchMedia('(orientation:landscape) and (max-height:699px)');
+let flipping=false,wasHalf=false;
+function setBack(back){document.querySelector('.col').classList.toggle('back',back);try{localStorage.setItem('m-face',back?'back':'front')}catch(e){}renderAgenda()}
+function flipCard(){
+ if(flipping)return;flipping=true;const col=document.querySelector('.col');
+ col.classList.add('turn');
+ setTimeout(()=>{col.classList.add('turn2');col.classList.remove('turn');setBack(!col.classList.contains('back'));void col.offsetWidth;col.classList.remove('turn2');setTimeout(()=>flipping=false,240)},230);
+}
+window.addEventListener('click',e=>{
+ if(!flipMQ.matches||cardMode==='closed'||!e.target.closest||!e.target.closest('.tl-zoom,#fbtn'))return;
+ e.stopPropagation();flipCard();
+},true);
+function syncFlip(){
+ if(flipMQ.matches){if(cardMode==='half'){wasHalf=true;cardMode='full';applyCard(false)}}
+ else if(wasHalf){wasHalf=false;if(cardMode==='full'){cardMode='half';applyCard(false)}}
+}
+flipMQ.addEventListener('change',()=>{syncFlip();fitCol()});
+setTimeout(()=>{syncFlip();try{if(localStorage.getItem('m-face')==='back')setBack(true)}catch(e){}});
+
+
+
+
+
+/* ===== 구글 시트 연동 ===== */
+let shId='';
+function sheetStatus(j){
+ shId=j.id||'';
+ 
+ let t='연결되지 않음';
+ if(shId)t=j.ok?'연결됨 · 마지막 갱신 '+new Date(j.updated*1000).toLocaleTimeString('ko-KR'):(j.err||'불러오는 중…');
+ $('sstat').textContent=t;
+}
+async function pollSheet(){
+ try{
+  const j=await (await fetch('/api/sheet',{cache:'no-store'})).json();sheetStatus(j);
+  if(j.id&&j.ok&&j.q&&j.y){
+   const nmj=(j.names&&j.names[0]&&j.names[1])?j.names:null;
+   const key=JSON.stringify([j.q,j.y,nmj]);
+   if(key!==localStorage.getItem('w-sheetkey')||window.__shFirst===undefined){
+    window.__shFirst=1;try{localStorage.setItem('w-sheetkey',key)}catch(e){}
+    update(s=>{s.q=j.q;s.y=j.y;if(nmj)s.names=nmj;s.sel=(s.mode==='y'?j.y:j.q).length-1});
+    S=load();if(altOn)renderAlt();else render();
+   }
+  }
+ }catch(e){}
+}
+$('go').onclick=()=>{$('surl').value=shId?`https://docs.google.com/spreadsheets/d/${shId}`:'';$('smodal').hidden=false;$('surl').focus()};
+$('sclose').onclick=()=>{$('smodal').hidden=true};
+$('smodal').addEventListener('mousedown',e=>{if(e.target===$('smodal'))$('smodal').hidden=true});
+async function sheetSet(url){
+ try{
+  const r=await fetch('/api/sheet',{method:'POST',headers:{'X-W':'1','Content-Type':'application/json'},body:JSON.stringify({url})});
+  if(!r.ok){$('sstat').textContent='시트 주소가 올바르지 않습니다';return}
+  sheetStatus(await r.json());window.__shFirst=undefined;setTimeout(pollSheet,2500);setTimeout(pollSheet,8000);
+ }catch(e){$('sstat').textContent='저장하지 못했습니다'}
+}
+$('ssave').onclick=()=>sheetSet($('surl').value);
+$('soff').onclick=()=>{$('surl').value='';try{localStorage.removeItem('w-sheetkey')}catch(e){}sheetSet('')};
+
+pollSheet();setInterval(pollSheet,30000);
+/* 화면 꺼짐 방지 (보조): 창이 보이는 동안 화면 켜짐 유지를 요청 */
+let wakeLock=null;
+async function keepAwake(){try{if(navigator.wakeLock&&!document.hidden&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}}catch(e){wakeLock=null}}
+document.addEventListener('visibilitychange',keepAwake);keepAwake();setInterval(keepAwake,60000);
+
+
+/* ===== 구글 캘린더: 오늘 일정 띠 + 월별 보기 ===== */
+const pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+let calConnected=false;
+const evLabel=it=>(it.allday?'종일':it.start)+' '+it.title;
+let agItems=[],agAnim=null;
+const AG_SPEED=14;   // 크레딧 스크롤 속도 (px/초)
+function renderAgenda(){
+ const ul=$('agl');if(agAnim){agAnim.cancel();agAnim=null}
+ ul.textContent='';ul.classList.remove('roll');
+ const li=(t,c)=>{const e=document.createElement('li');e.textContent=t;if(c)e.className=c;ul.appendChild(e)};
+ if(agItems==='off'){li('구글 캘린더를 연결하세요','mute');return}
+ if(typeof agItems==='string'){li(agItems,'mute');return}
+ if(!agItems.length){li((cardMode==='half'?'이번 주':'오늘·내일')+' 일정 없음','mute');return}
+ const box=document.createElement('div');box.className='agc';
+ agItems.forEach(it=>{
+  const e=document.createElement('li'),t=document.createElement('span'),x=document.createElement('span'),d=document.createElement('span');
+  d.className='dt';{const [yy,mm,dd]=it.date.split('-').map(Number);d.textContent=mm+'/'+dd+'('+'일월화수목금토'[new Date(yy,mm-1,dd).getDay()]+')'};if(it.date<ymd(new Date()))e.classList.add('past');t.className='tm';t.textContent=it.allday?'종일':it.start;x.className='tt';x.textContent=it.title;e.append(d,t,x);
+  box.appendChild(e);
+ });
+ ul.appendChild(box);
+ requestAnimationFrame(()=>{
+  const vh=ul.clientHeight,ch=box.scrollHeight;
+  if(ch<=vh+1)return;   // 한 화면에 다 들어가면 가만히 둔다
+  ul.classList.add('roll');
+  const dur=(vh+ch)/AG_SPEED*1000;
+  agAnim=box.animate([{transform:`translateY(${vh}px)`},{transform:`translateY(${-ch}px)`}],{duration:dur,iterations:Infinity,easing:'linear'});
+ });
+}
+window.__agLoaded=1;
+async function loadAgenda(){
+ try{
+  const mode=cardMode,t=new Date(),n=new Date();let a=t,b=n;
+  if(mode==='half'){a=new Date(t);a.setDate(t.getDate()-((t.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+6)}   // 이번 주(월~일)
+  else b.setDate(b.getDate()+1);                                                                                     // 오늘·내일
+  const j=await (await fetch(`/api/cal?from=${ymd(a)}&to=${ymd(b)}`,{cache:'no-store'})).json();calConnected=j.connected;
+  if(mode!==cardMode)return;
+  if(!j.connected)agItems='off';
+  else if(!j.ok&&!j.items.length)agItems=j.err||'불러오는 중…';
+  else agItems=j.items; // 서버가 날짜순·종일 먼저·시간순으로 정렬해 줌
+  renderAgenda();
+ }catch(e){}
+}
+function openCalSet(){$('cnmodal').hidden=false;$('cnurl').focus();pollCalStatus()}
+$('abtn').onclick=openCalSet;
+$('cnclose').onclick=()=>{$('cnmodal').hidden=true};
+async function calSet(url){
+ try{
+  const r=await fetch('/api/cal',{method:'POST',headers:{'X-W':'1','Content-Type':'application/json'},body:JSON.stringify({url})});
+  if(!r.ok){$('cnstat').textContent=(await r.text()).trim()||'주소가 올바르지 않습니다';return}
+  $('cnstat').textContent=url?'연결 중… 잠시만 기다려 주세요':'연결을 해제했습니다';
+  setTimeout(()=>{loadAgenda();pollCalStatus()},2500);setTimeout(loadAgenda,8000);
+ }catch(e){$('cnstat').textContent='저장하지 못했습니다'}
+}
+async function pollCalStatus(){try{const j=await (await fetch('/api/cal',{cache:'no-store'})).json();$('cnstat').textContent=!j.connected?'연결되지 않음':j.ok?'연결됨 · 마지막 갱신 '+new Date(j.updated*1000).toLocaleTimeString('ko-KR'):(j.err||'불러오는 중…')}catch(e){}}
+$('cnsave').onclick=()=>calSet($('cnurl').value);
+$('cnoff').onclick=()=>{$('cnurl').value='';calSet('')};
+['cnmodal'].forEach(id=>$(id).addEventListener('mousedown',e=>{if(e.target===$(id))$(id).hidden=true}));
+window.addEventListener('keydown',e=>{if(e.key==='Escape')['cnmodal','smodal'].forEach(id=>$(id).hidden=true)});
+loadAgenda();pollCalStatus();setInterval(loadAgenda,60000);
+
+
+/* 전날 저녁 6시: 내일 일정 팝업 */
+// 자동 팝업 시간대: 오전 6시~, 오후 6시~ 하루 두 번 (확인을 눌러야 사라짐)
+function slotKey(d){const h=d.getHours();return h<6?'':ymd(d)+(h<18?'-am':'-pm')}
+async function showTomorrow(manual){
+ try{
+  const now=new Date();const sk=slotKey(now);if(!manual&&!sk)return;
+  const t=new Date(now);t.setDate(t.getDate()+1);const k=ymd(t),kt=ymd(now);
+  let done='';try{done=localStorage.getItem('w-tp')||''}catch(e){}
+  if(!manual&&(done===sk||!$('tmodal').hidden))return;
+  const j=await (await fetch(`/api/cal?from=${kt}&to=${k}`,{cache:'no-store'})).json();
+  if(!manual&&(!j.connected||!j.items.length))return;
+  $('th').textContent='오늘·내일 일정';$('td').textContent='';
+  const ul=$('tl');ul.textContent='';
+  const head=(txt)=>{const li=document.createElement('li');li.className='hd';li.textContent=txt;ul.appendChild(li)};
+  const row=it=>{const li=document.createElement('li'),s=document.createElement('span'),x=document.createElement('span');
+   s.className='tm';s.textContent=it.allday?'종일':it.start;x.textContent=it.title;li.append(s,x);ul.appendChild(li)};
+  if(!j.connected){const li=document.createElement('li');li.textContent='구글 캘린더가 연결되어 있지 않습니다';ul.appendChild(li)}
+  else[[kt,'오늘 일정',now],[k,'내일 일정',t]].forEach(([kk,name,d])=>{
+   head(`${name} · ${d.getMonth()+1}/${d.getDate()} (${'일월화수목금토'[d.getDay()]})`);
+   const its=j.items.filter(i=>i.date===kk);
+   if(!its.length){const li=document.createElement('li');li.className='mute';li.textContent='일정 없음';ul.appendChild(li)}
+   its.forEach(row)});
+  $('tmodal').dataset.auto=manual?'':'1';$('tmodal').hidden=false;
+ }catch(e){}
+}
+const checkTomorrow=()=>showTomorrow(false);
+/* 새 버전 확인: 앱을 켤 때 한 번. 인터넷 연결 전이면 30초 간격으로 다시 시도 */
+async function checkUpdate(left){
+ try{
+  const j=await (await fetch('/api/update',{cache:'no-store'})).json();
+  if(j.error)throw 0;
+  if(j.available){$('upver').textContent=`현재 ${j.current} → 새 버전 ${j.latest}`;$('upmodal').hidden=false}
+ }catch(e){if(left>0)setTimeout(()=>checkUpdate(left-1),30000)}
+}
+$('upno').onclick=()=>{$('upmodal').hidden=true};
+$('upyes').onclick=async()=>{
+ $('upyes').disabled=$('upno').disabled=true;$('upmsg').textContent='업데이트를 내려받는 중입니다…';
+ let ok=false;
+ try{ok=(await (await fetch('/api/update/install',{method:'POST',headers:{'X-W':'1'}})).json()).ok}catch(e){}
+ if(ok){$('upmsg').textContent='설치를 시작합니다. 잠시 후 새 버전이 열립니다.';setTimeout(()=>window.close(),800)}
+ else{$('upmsg').textContent='업데이트하지 못했습니다. 인터넷 연결을 확인한 뒤 앱을 다시 켜 주세요.';$('upno').textContent='닫기';$('upno').disabled=false;$('upyes').hidden=true}
+};
+checkUpdate(5);
+$('cbtn').onclick=()=>showTomorrow(true);
+$('tok').onclick=()=>{try{if($('tmodal').dataset.auto)localStorage.setItem('w-tp',slotKey(new Date()))}catch(e){}$('tmodal').hidden=true};
+checkTomorrow();setInterval(checkTomorrow,30000);
+
+/* ===== 맨 뒤 배경: 선택한 폴더의 사진을 흐리게 고정, 3시간마다 랜덤 교체 ===== */
+const BG_KEY='w-bg',BG_MS=3*3600*1000;
+function paintBg(img){
+ if(bgs.mode!=='auto')return;
+ const cv=$('bgc'),W=480,H=320;cv.width=W;cv.height=H;
+ const c=cv.getContext('2d'),s=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*s,hh=img.naturalHeight*s;
+ const t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d');
+ tc.drawImage(img,(W-w)/2,(H-hh)/2,w,hh);          // 작게 줄여 그리면 이미 많이 흐려짐
+ const q=document.createElement('canvas');q.width=48;q.height=32;q.getContext('2d').drawImage(t,0,0,48,32);
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ c.drawImage(q,0,0,24,16);c.drawImage(c.canvas,0,0,24,16,0,0,96,64);   // 단계적으로 키워 부드럽게
+ c.drawImage(c.canvas,0,0,96,64,0,0,W,H);
+ c.fillStyle='rgba(20,8,0,.38)';c.fillRect(0,0,W,H);  // 글자가 잘 보이도록 살짝 어둡게
+ cv.classList.add('on');
+}
+function bgLoad(idx){
+ const im=new Image();
+ im.onload=()=>{try{paintBg(im)}catch(e){}};
+ im.src=__photoURL(idx,false);
+}
+function bgCheck(){
+ if(count<1)return;
+ let st=null;try{st=JSON.parse(localStorage.getItem(BG_KEY)||'null')}catch(e){}
+ const now=Date.now();
+ if(!st||now-st.t>=BG_MS||st.v!==lver||st.i>=count||st.i<0){
+  st={i:Math.floor(Math.random()*count),t:now,v:lver};
+  try{localStorage.setItem(BG_KEY,JSON.stringify(st))}catch(e){}
+ }
+ if(window.__bgi!==st.i||window.__bgv!==st.t){window.__bgi=st.i;window.__bgv=st.t;bgLoad(st.i)}
+}
+
+/* ===== 배경 선택: 기본(폴더 사진 자동 블러) / 사진 한 장(블러 0~100%) / 단색 ===== */
+const BGS_KEY='w-bgs',BGI_KEY='w-bgimg';
+const BG_COLORS=[['다크','#14110f'],['라이트','#f3eee8'],['네이비','#1c2a3f'],['포레스트','#1f3a2f'],['와인','#3a1f2b'],['슬레이트','#2f3640'],['베이지','#e8dcc8'],['스카이','#cfe3f5']];
+let bgs={mode:'auto',blur:60,color:'#14110f'};
+try{Object.assign(bgs,JSON.parse(localStorage.getItem(BGS_KEY)||'{}'))}catch(e){}
+let bgImgEl=null;
+const lum=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return(.2126*r+.7152*g+.0722*b)/255};
+function saveBgs(){try{localStorage.setItem(BGS_KEY,JSON.stringify(bgs))}catch(e){}}
+function paintUserPhoto(){
+ const cv=$('bgc');
+ if(!bgImgEl){cv.classList.remove('on');return}
+ const W=Math.min(innerWidth,1920),H=Math.round(W*innerHeight/innerWidth),im=bgImgEl;
+ cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const px=bgs.blur/100*Math.max(W,H)*0.03,m=px*2;           // 100% = 화면 긴 변의 3% 반경
+ const s=Math.max((W+m*2)/im.naturalWidth,(H+m*2)/im.naturalHeight),w=im.naturalWidth*s,hh=im.naturalHeight*s;
+ c.filter=px>0.3?`blur(${px}px)`:'none';
+ c.drawImage(im,(W-w)/2,(H-hh)/2,w,hh);c.filter='none';
+ c.fillStyle='rgba(20,8,0,.28)';c.fillRect(0,0,W,H);          // 글자가 잘 보이도록 살짝 어둡게
+ cv.classList.add('on');
+}
+function applyBg(){
+ const root=document.documentElement,cv=$('bgc');
+ root.classList.toggle('lightbg',window.__mlight===true);
+ if(bgs.mode==='color'){
+  cv.classList.remove('on');
+  document.body.style.backgroundImage='none';document.body.style.backgroundColor=bgs.color;
+  if(lum(bgs.color)>.6)root.classList.add('lightbg');
+ }else{
+  document.body.style.backgroundImage='';document.body.style.backgroundColor='';
+  if(bgs.mode==='photo')paintUserPhoto();
+  else{cv.classList.remove('on');window.__bgi=null;if(typeof bgCheck==='function')bgCheck()}
+ }
+ try{render()}catch(e){}
+}
+function loadBgImg(cb){
+ let d=null;try{d=localStorage.getItem(BGI_KEY)}catch(e){}
+ if(!d){bgImgEl=null;cb&&cb();return}
+ const im=new Image();im.onload=()=>{bgImgEl=im;cb&&cb()};im.onerror=()=>{bgImgEl=null;cb&&cb()};im.src=d;
+}
+function bgUi(){
+ document.querySelectorAll('#bgtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===bgs.mode));
+ document.querySelectorAll('.bgpane').forEach(p=>p.hidden=p.dataset.p!==bgs.mode);
+ $('bgblur').value=bgs.blur;$('bgbv').textContent=bgs.blur+'%';
+ const pv=$('bgprev');if(bgImgEl){pv.style.backgroundImage=`url(${bgImgEl.src})`;pv.firstElementChild.hidden=true}else{pv.style.backgroundImage='';pv.firstElementChild.hidden=false}
+ pv.style.setProperty('--bl',(bgs.blur/100*6)+'px');
+ document.querySelectorAll('#bgsw button').forEach(b=>b.classList.toggle('on',b.dataset.c===bgs.color));
+}
+$('bgsw').innerHTML=BG_COLORS.map(([n,c])=>`<button data-c="${c}" title="${n}" style="background:${c}"><span>${n}</span></button>`).join('');
+$('bgsel').onclick=()=>{$('bgmodal').hidden=false;bgUi()};
+$('bgok').onclick=()=>{$('bgmodal').hidden=true};
+$('bgmodal').addEventListener('click',e=>{if(e.target===$('bgmodal'))$('bgmodal').hidden=true});
+$('bgtabs').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(!m)return;bgs.mode=m;saveBgs();bgUi();applyBg()};
+$('bgsw').onclick=e=>{const b=e.target.closest('button');if(!b)return;bgs.color=b.dataset.c;bgs.mode='color';saveBgs();bgUi();applyBg()};
+$('bgblur').oninput=e=>{bgs.blur=+e.target.value;$('bgbv').textContent=bgs.blur+'%';$('bgprev').style.setProperty('--bl',(bgs.blur/100*6)+'px');if(bgs.mode==='photo')paintUserPhoto()};
+$('bgblur').onchange=saveBgs;
+$('bgfilebtn').onclick=()=>$('bgfile').click();
+$('bgfile').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const fr=new FileReader();
+ fr.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,1920/Math.max(im.naturalWidth,im.naturalHeight)),t=document.createElement('canvas');
+  t.width=Math.round(im.naturalWidth*k);t.height=Math.round(im.naturalHeight*k);t.getContext('2d').drawImage(im,0,0,t.width,t.height);
+  let d=t.toDataURL('image/jpeg',.88);
+  try{localStorage.setItem(BGI_KEY,d)}catch(err){try{d=t.toDataURL('image/jpeg',.7);localStorage.setItem(BGI_KEY,d)}catch(e2){alert('사진이 너무 커서 저장하지 못했어요. 더 작은 사진을 골라주세요.');return}}
+  bgs.mode='photo';saveBgs();loadBgImg(()=>{bgUi();applyBg()});
+ };im.src=fr.result};
+ fr.readAsDataURL(f);
+};
+addEventListener('resize',()=>{if(bgs.mode==='photo')paintUserPhoto()});
+loadBgImg(()=>{bgUi();applyBg()});
+setInterval(bgCheck,60000);
+(async()=>{await refreshList();show();bgCheck();setInterval(refreshList,120000)})();
+
+
+/* 화면이 낮은 기기(서피스 고 등)에서 아래 카드가 잘리지 않도록 대시보드를 자동으로 축소 */
+function fitCol(){
+ const c=document.querySelector('.col');if(!c)return;
+ c.style.zoom=1;try{layoutAgenda()}catch(e){}
+ if(matchMedia('(orientation:landscape) and (max-height:699px)').matches)return;
+ if(matchMedia('(max-width:820px) and (orientation:portrait)').matches)return;
+ const s=document.documentElement.scrollHeight,v=innerHeight;
+ if(s>v+1)c.style.zoom=Math.max(.3,(v-2)/s);
+}
+addEventListener('resize',fitCol);setInterval(fitCol,2000);setTimeout(fitCol,300);
+
+/* ===== 월간 캘린더 (모바일 캘린더 모양, 라이트): 일정 카드의 아이콘으로 여는 팝업 ===== */
+{
+ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+ const WD='일월화수목금토';
+/* 음력: 지원하지 않는 브라우저에서는 표시하지 않음 */
+ let lunarF=null;try{const f=new Intl.DateTimeFormat('en-u-ca-dangi',{month:'numeric',day:'numeric',timeZone:'UTC'});if(f.resolvedOptions().calendar==='dangi')lunarF=f}catch(e){}
+ const lunar=d=>{if(!lunarF)return null;const p=lunarF.formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())));return{m:parseInt(p.find(x=>x.type==='month').value,10),d:parseInt(p.find(x=>x.type==='day').value,10)}};
+ function mkCal(root,shown){
+  const q=r=>root.querySelector('[data-r="'+r+'"]');
+  let year=new Date().getFullYear(),mon=new Date().getMonth(),items=[],timer=0,seq=0,back=0,sel=null,scrolled='';
+  const dayv=el('div','yc-day');dayv.hidden=true;q('month').after(dayv);
+  const idle=()=>{clearTimeout(back);back=setTimeout(reset,120000)};   // 2분 동안 손대지 않으면 이번 달로
+  const hour=h=>(h<12?'오전 ':'오후 ')+((h%12)||12)+'시';
+  const mins=t=>+t.slice(0,2)*60 + +t.slice(3,5);
+  function drawDay(){
+   const [y,m,d]=sel.split('-').map(Number),date=new Date(y,m-1,d),l=lunar(date),H=52;
+   const keep=scrolled===sel?(dayv.querySelector('.yc-hours')||{}).scrollTop:null;
+   dayv.textContent='';
+   const head=el('div','yc-dhead'),who=el('div','yc-dwho'),all=el('div','yc-all'),hours=el('div','yc-hours'),canvas=el('div','yc-canvas');
+   who.append(el('small','',WD[date.getDay()]),el('b',sel===ymd(new Date())?'now':'',d));if(l)who.appendChild(el('span','',l.d));
+   head.append(who,all);hours.appendChild(canvas);dayv.append(head,hours);
+   for(let h=0;h<24;h++){const lab=el('span','yc-hl',hour(h)),slot=el('div','yc-slot');lab.style.top=h*H+'px';slot.style.top=h*H+'px';canvas.append(lab,slot)}
+   const next=ymd(new Date(y,m-1,d+1)),timed=[];
+   items.filter(it=>it.date===sel).forEach(it=>{
+    if(it.allday||!it.start){all.appendChild(el('span','yc-chip',it.title));return}
+    const a=mins(it.start);
+    let b=it.end?mins(it.end):(items.some(o=>o.date===next&&o.title===it.title&&o.allday)?1440:a+60);
+    timed.push({it,a,b:Math.min(1440,Math.max(b,a+30))});
+   });
+   timed.sort((p,r)=>p.a-r.a||r.b-p.b);
+   // 시간이 겹치는 일정은 나란히 놓는다
+   let group=[],end=-1;
+   const flush=()=>{const cols=[];group.forEach(e=>{let c=cols.findIndex(t=>t<=e.a);if(c<0)c=cols.length;cols[c]=e.b;e.c=c});
+    group.forEach(e=>{const box=el('div','yc-block');box.append(el('strong','',e.it.title),el('span','',e.it.start+(e.it.end?'–'+e.it.end:'')));
+     box.style.top=e.a/60*H+1+'px';box.style.height=(e.b-e.a)/60*H-2+'px';
+     box.style.left=`calc(62px + (100% - 72px) * ${e.c/cols.length})`;box.style.width=`calc((100% - 72px) / ${cols.length} - 2px)`;
+     canvas.appendChild(box)});group=[]};
+   timed.forEach(e=>{if(group.length&&e.a>=end)flush();group.push(e);end=Math.max(end,e.b)});flush();
+   hours.scrollTop=keep!=null?keep:Math.max(0,((timed.length?timed[0].a:9*60)/60-1)*H);
+   scrolled=sel;hours.onscroll=idle;
+  }
+  function draw(){
+   const now=new Date(),today=ymd(now),a=new Date(year,mon,1);
+   q('month').hidden=!!sel;dayv.hidden=!sel;q('back').hidden=!sel;
+   q('year').textContent=sel?year+'년 '+(mon+1)+'월':(mon+1)+'월'+(year!==now.getFullYear()?' '+year:'');
+   if(!shown())return;
+   if(sel){drawDay();return}
+   const wk=q('wk'),grid=q('grid');
+   wk.textContent='';[...WD].forEach((w,i)=>wk.appendChild(el('span',year===now.getFullYear()&&mon===now.getMonth()&&i===now.getDay()?'now':'',w)));
+   grid.textContent='';
+   const start=new Date(year,mon,1-a.getDay()),cells=[];
+   for(let i=0;i<42;i++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=ymd(d),c=el('div','yc-cell'),l=lunar(d);
+    const num=el('span','yc-num',d.getDate()+(l?' ('+l.d+')':''));if(k===today)num.classList.add('now');
+    if(d.getMonth()!==mon)c.classList.add('other');c.appendChild(num);
+    const list=items.filter(it=>it.date===k);
+    if(list.length){c.classList.add('has');c.tabIndex=0;c.setAttribute('role','button');c.onclick=()=>{sel=k;mon=d.getMonth();year=d.getFullYear();scrolled='';draw();idle()};c.onkeydown=e=>{if(e.key==='Enter')c.onclick()}}
+    grid.appendChild(c);cells.push([c,list]);
+   }
+   const fit=Math.max(1,Math.floor((cells[0][0].clientHeight-24)/18));
+   cells.forEach(([c,list])=>{
+    const n=list.length>fit?fit-1:list.length;
+    list.slice(0,n).forEach(it=>c.appendChild(el('span','yc-chip',it.title)));
+    if(list.length>n)c.appendChild(el('span','yc-more','+'+(list.length-n)));
+   });
+  }
+  async function load(){
+   clearTimeout(timer);const my=++seq,msg=q('msg');
+   try{
+    const j=await (await fetch('/api/cal?from='+(year-1)+'-12-20&to='+(year+1)+'-01-14',{cache:'no-store'})).json();
+    if(my!==seq||!shown())return;
+    const text=!j.connected?'구글 캘린더를 연결하면 일정이 표시됩니다. 일정 카드의 "일정" 버튼에서 연결하세요.':!j.ok?(j.err?'일정을 불러오지 못했습니다. 인터넷 연결을 확인하세요.':'일정을 불러오는 중입니다…'):'';
+    msg.textContent=text;msg.hidden=!text;items=j.ok?(j.items||[]):[];draw();
+    if(j.connected&&!j.ok)timer=setTimeout(load,j.err?30000:3000);
+   }catch(e){if(my===seq){msg.textContent='일정을 불러오지 못했습니다.';msg.hidden=false}}
+  }
+  const reset=()=>{clearTimeout(back);sel=null;const n=new Date();if(year!==n.getFullYear()){year=n.getFullYear();items=[]}mon=n.getMonth();draw();load()};
+  const step=n=>{
+   const d=sel?new Date(year,mon,+sel.slice(8)+n):new Date(year,mon+n,1),far=d.getFullYear()!==year;
+   year=d.getFullYear();mon=d.getMonth();if(sel)sel=ymd(d);
+   if(far){items=[];draw();load()}else draw();idle()};
+  q('prev').onclick=()=>step(-1);q('next').onclick=()=>step(1);
+  q('back').onclick=()=>{sel=null;draw();idle()};
+  q('year').onclick=()=>{if(!sel)reset()};   // 월 이름을 누르면 이번 달로
+  let sx=null;q('month').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  q('month').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)});
+  return{draw,load,reset,stop:()=>{clearTimeout(timer);clearTimeout(back)}};
+ }
+ const pop=mkCal($('ycal'),()=>!$('ycal').hidden);
+ /* 상단 막대를 잡고 좌우로만 끌어서 옮긴다. 위치는 저장 */
+ {
+  const sheet=$('ycal').querySelector('.yc-sheet'),head=sheet.querySelector('.yc-head');
+  let x=0,sx=0,ox=0,id=null,moved=false;
+  try{x=+localStorage.getItem('w-ycx')||0}catch(e){}
+  const place=()=>{const max=Math.max(0,(innerWidth-sheet.offsetWidth)/2-6);x=Math.max(-max,Math.min(max,x));sheet.style.transform=`translateX(${x}px)`};
+  head.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;id=e.pointerId;sx=e.clientX;ox=x;moved=false});
+  head.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx;if(!moved){if(Math.abs(dx)<5)return;moved=true;head.setPointerCapture(id);head.classList.add('drag')}x=ox+dx;place()});
+  const up=e=>{if(e.pointerId!==id)return;id=null;head.classList.remove('drag');if(moved)try{localStorage.setItem('w-ycx',Math.round(x))}catch(err){}};
+  head.addEventListener('pointerup',up);head.addEventListener('pointercancel',up);
+  head.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false}},true);   // 끌고 난 뒤의 클릭은 무시
+  $('ycopen').addEventListener('click',place);
+  window.addEventListener('resize',()=>{if(!$('ycal').hidden)place()});
+ }
+ const close=()=>{$('ycal').hidden=true;pop.stop()};
+ $('ycopen').onclick=()=>{$('ycal').hidden=false;pop.reset()};
+ $('ycal').querySelector('[data-r="x"]').onclick=close;
+ $('ycal').addEventListener('click',e=>{if(e.target.id==='ycal')close()});
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.addEventListener('resize',pop.draw);
+ const stamp=()=>{$('ycday').textContent=new Date().getDate()};stamp();setInterval(stamp,60000);
+}
+
+/* ===== 야간 모드: 기본 23시~6시(설정에서 변경). 설정한 시간 동안 움직임이 없으면 켜지고, 누르면 원래 화면. 번인을 줄이려고 1분마다 글자 위치를 조금씩 옮긴다 ===== */
+{
+ let last=Date.now(),slot=-1,ev='',evAt=0;
+ const isNight=d=>{if(cfg.night===false)return false;const h=d.getHours(),a=cfg.nstart??23,b=cfg.nend??6;return a>b?h>=a||h<b:h>=a&&h<b};
+ async function nextEvent(){
+  try{
+   const n=new Date(),t=new Date(n);t.setDate(t.getDate()+1);const k=ymd(n),hm=pad(n.getHours())+':'+pad(n.getMinutes());
+   const j=await (await fetch(`/api/cal?from=${k}&to=${ymd(t)}`,{cache:'no-store'})).json();
+   const it=(j.items||[]).find(i=>i.date>k||(i.date===k&&!i.allday&&i.start>hm));
+   ev=it?`${it.date===k?'오늘':'내일'} ${it.allday?'종일':it.start} ${it.title}`:'';
+  }catch(e){}
+ }
+ function night(){
+  const d=new Date(),on=isNight(d)&&Date.now()-last>=(cfg.nidle||1)*60000;
+  $('night').hidden=!on;
+  if(!on){slot=-1;return}
+  if(Date.now()-evAt>5*60000){evAt=Date.now();nextEvent()}
+  $('nck').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+  $('ndate').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
+  const t=$('tnow').textContent;$('nwx').textContent=t==='--°'?'':$('wl').textContent+' '+t;
+  $('nev').textContent=ev;
+  const m=Math.floor(Date.now()/60000);
+  if(m!==slot){slot=m;   // 서로 다른 주기로 움직여 같은 자리에 오래 머물지 않는다
+   $('nbox').style.transform=`translate(${Math.round(Math.sin(m*0.7)*36)}px,${Math.round(Math.cos(m*0.45)*28)}px)`}
+ }
+ $('night').addEventListener('click',()=>{last=Date.now();night()});
+ // 야간 화면이 아닐 때의 마우스 이동·터치·키 입력은 대기 시간을 다시 센다. 야간 화면은 눌러야 풀린다
+ const keep=()=>{if($('night').hidden)last=Date.now()};
+ ['pointerdown','pointermove','keydown','wheel','input'].forEach(t=>document.addEventListener(t,keep,{capture:true,passive:true}));
+ night();setInterval(night,1000);
+}
+
+/* ===== 설정창 ===== */
+{
+ const show=on=>{$('setmodal').hidden=!on};
+ // 1·5·10·30·60분 또는 직접 입력
+ const bind=(id,get,set)=>{
+  const sel=$(id),num=$(id+'n'),wrap=$(id+'w');
+  const fill=()=>{const m=get(),preset=[1,5,10,30,60].includes(m);sel.value=preset?String(m):'c';wrap.hidden=preset;num.value=m;num.setCustomValidity('')};
+  sel.onchange=()=>{if(sel.value==='c'){wrap.hidden=false;num.focus();num.select()}else{set(+sel.value);fill()}};
+  num.onchange=()=>{const v=+num.value;if(Number.isInteger(v)&&v>=1&&v<=1440){set(v);num.setCustomValidity('')}else{num.setCustomValidity('1~1440 사이의 숫자를 입력하세요');num.reportValidity();num.value=get()}};
+  return fill;
+ };
+ const mins=[bind('setidle',()=>cfg.nidle||1,v=>{cfg.nidle=v;saveCfg()}),
+  bind('selSlide',()=>Math.round(cfg.slide/60),v=>{cfg.slide=v*60;saveCfg();window.dispatchEvent(new Event('slidechange'))})];
+ async function auto(body){
+  try{const r=await fetch('/api/autostart',body===undefined?{cache:'no-store'}:{method:'POST',headers:{'X-W':'1','Content-Type':'application/json'},body:JSON.stringify({on:body})});
+   if(!r.ok)throw 0;const j=await r.json();$('setauto').checked=j.on;$('setauto').disabled=!j.supported}
+  catch(e){auto()}
+ }
+ async function check(manual){
+  if(manual)$('setup').textContent='확인 중…';
+  try{const j=await (await fetch('/api/update',{cache:'no-store'})).json();
+   $('setver').textContent=j.current||'';
+   $('setup').textContent=j.error?'확인하지 못했습니다':j.available?'새 버전 '+j.latest:manual?'최신 버전입니다':'';
+   if(manual&&j.available){$('upver').textContent=`현재 ${j.current} → 새 버전 ${j.latest}`;show(false);$('upmodal').hidden=false}
+  }catch(e){$('setup').textContent='확인하지 못했습니다'}
+ }
+ $('gear').onclick=()=>{
+  mins.forEach(f=>f());
+  $('setnight').checked=cfg.night!==false;$('setns').value=String(cfg.nstart??23);$('setne').value=String(cfg.nend??6);
+  $('setcity').innerHTML=$('selCity').innerHTML;$('setcity').value=$('selCity').value;
+  show(true);auto();check(false);
+ };
+ $('setx').onclick=()=>show(false);
+ $('setmodal').addEventListener('click',e=>{if(e.target===$('setmodal'))show(false)});
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
+ $('setnight').onchange=e=>{cfg.night=e.target.checked;saveCfg()};
+ $('setns').onchange=e=>{cfg.nstart=+e.target.value;saveCfg()};
+ $('setne').onchange=e=>{cfg.nend=+e.target.value;saveCfg()};
+ $('setcity').onchange=e=>{$('selCity').value=e.target.value;cfg.city=e.target.value;saveCfg();loadWeather()};
+ $('setcal').onclick=()=>{show(false);openCalSet()};
+ $('bgsel').addEventListener('click',()=>show(false));
+ $('setauto').onchange=e=>auto(e.target.checked);
+ $('setchk').onclick=()=>check(true);
+}
+
+/* Esc: 열린 창이 있으면 닫고, 없으면 전체화면에서 보통 창으로 */
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||e.repeat)return;
+ const open=['setmodal','cnmodal','smodal','bgmodal','ycal'].filter(id=>$(id)&&!$(id).hidden);
+ if(open.length){open.forEach(id=>{$(id).hidden=true});return}
+ if(!document.fullscreenElement)fetch('/api/fullscreen?exit=1',{method:'POST',headers:{'X-W':'1'}}).catch(()=>{});
+},true);
+
+/* 전체화면용 창 조절 바: 마우스를 맨 위에 대거나, 위에서 아래로 쓸어내리면 나타난다 */
+{
+ let t=0,sy=null,sx=0;
+ const full=()=>!!document.fullscreenElement||matchMedia('(display-mode: fullscreen)').matches||(innerWidth>=screen.width-2&&innerHeight>=screen.height-2);
+ const hide=()=>{$('wbar').hidden=true;clearTimeout(t)};
+ const show=()=>{if(!full())return;$('wbar').hidden=false;clearTimeout(t);t=setTimeout(hide,6000)};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(e.clientY<=6)show();else if(e.clientY>150)hide()},true);
+ document.addEventListener('touchstart',e=>{const p=e.touches[0];sy=e.touches.length===1&&p.clientY<=60?p.clientY:null;sx=p.clientX},{capture:true,passive:true});
+ document.addEventListener('touchmove',e=>{if(sy===null)return;const p=e.touches[0];if(p.clientY-sy>40&&Math.abs(p.clientX-sx)<p.clientY-sy){sy=null;show()}},{capture:true,passive:true});
+ document.addEventListener('pointerdown',e=>{if(!$('wbar').contains(e.target)&&e.clientY>60)hide()},true);
+ window.addEventListener('resize',()=>{if(!full())hide()});
+ const post=u=>fetch(u,{method:'POST',headers:{'X-W':'1'}}).then(r=>r.json()).catch(()=>({ok:false}));
+ $('wbar').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;e.stopPropagation();hide();
+  const a=b.dataset.w;
+  if(a==='exit'){if(document.fullscreenElement)document.exitFullscreen();else post('/api/fullscreen?exit=1')}
+  else if(!(await post('/api/window?act='+a)).ok&&a==='close')window.close();
+ };
+}
+</script></body></html>

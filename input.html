@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>듀오 프레임 · 입력</title>
+<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/touch.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="듀오 프레임"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#1a1008"><link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="theme.css">
+<style>
+.stage{gap:0}
+.panel{width:100%;max-width:500px;background:rgba(255,252,248,.94);border-radius:20px;padding:22px;box-shadow:0 18px 40px rgba(20,8,0,.45)}
+h1{font-size:17px;margin:0 0 4px}.hint{color:var(--muted);font-size:12px;margin:0 0 14px}
+.seg{background:#f1e8de;backdrop-filter:none;margin-bottom:12px;width:max-content}
+.seg button{color:var(--muted)}.seg button.on{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--muted);text-align:left;padding:0 6px 6px}
+td{padding:3px 4px}
+input{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff8e1;min-width:0}
+input.l{background:#fff}
+input:focus-visible{outline:2px solid var(--acc)}
+.goal{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}.goal input{width:130px}
+.back{display:inline-block;margin-top:6px;color:var(--accdk);font-weight:700;text-decoration:none}
+.back:focus-visible{outline-color:var(--acc)}
+#st{font-size:12px;color:var(--muted);margin:8px 0 0;min-height:16px}
+th input.nm{width:100%;box-sizing:border-box;text-align:center;font:inherit;font-weight:700;border:1px dashed var(--muted,#9a8c80);border-radius:8px;padding:6px 4px;background:transparent;color:inherit}
+input.gl-name{font:inherit;font-weight:700;border:1px dashed var(--muted,#9a8c80);border-radius:8px;padding:6px 8px;background:transparent;color:inherit;width:9em}
+th input.nm:focus{border-style:solid}
+</style></head><body>
+<main class="stage"><section class="panel">
+ <h1>값 입력</h1>
+ <p class="hint">입력하면 바로 저장되고, 대시보드 화면에 자동으로 반영됩니다. 표 맨 위 두 칸에서 이름을, 아래 목표 칸에서 목표 이름과 금액을 바꿀 수 있어요.</p>
+ <div class="seg"><button id="bq">분기별</button><button id="by">연도별</button></div>
+ <table><thead><tr><th>기간</th><th><input id="thA" class="nm" maxlength="8" aria-label="첫 번째 이름" placeholder="이름 1"></th><th><input id="thB" class="nm" maxlength="8" aria-label="두 번째 이름" placeholder="이름 2"></th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="goal"><input id="goalLabel" class="gl-name" maxlength="12" aria-label="목표 이름" placeholder="내집마련 목표"><input id="goal" type="number" min="1" step="100"></div>
+ <a class="back" href="index.html">← 대시보드 보기</a>
+ <p id="st" role="status"></p>
+</section></main>
+<script src="mob.js"></script><script src="common.js"></script>
+<script>
+let shown=null;
+document.addEventListener('input',()=>{try{localStorage.setItem('aw-state-edited','1')}catch(e){}});
+function showNames(){if(document.activeElement!==$('thA'))$('thA').value=NM()[0];if(document.activeElement!==$('thB'))$('thB').value=NM()[1]}
+showNames();
+$('goalLabel').value=GL();
+$('goalLabel').addEventListener('input',e=>{update(s=>{s.goalLabel=e.target.value.trim().slice(0,12)});$('st').textContent='저장됨'});
+[['thA',0],['thB',1]].forEach(([id,k])=>$(id).addEventListener('input',e=>{
+ const v=e.target.value.trim().slice(0,8);
+ update(s=>{const n=(Array.isArray(s.names)&&s.names.length===2)?s.names.slice():['은화','준혁'];n[k]=v||['은화','준혁'][k];s.names=n});
+ $('st').textContent='저장됨 (시트를 연결해 두었다면 시트 값이 바뀔 때 시트의 이름으로 다시 바뀝니다)'}));
+function build(){
+ const tb=$('rows');tb.innerHTML='';shown=S.mode;
+ S[S.mode].forEach((r,i)=>{
+  const tr=document.createElement('tr');
+  [['l','text',r[0]],['','number',r[1]],['','number',r[2]]].forEach(([cls,type,val],k)=>{
+   const td=document.createElement('td'),el=document.createElement('input');
+   el.type=type;el.className=cls;el.value=val;if(type==='number')el.step=100;el.dataset.i=i;el.dataset.k=k;
+   el.addEventListener('input',()=>{const m=S.mode;update(s=>{s[m][i][k]=el.value});$('st').textContent='저장됨'});
+   td.appendChild(el);tr.appendChild(td)});
+  tb.appendChild(tr)});
+ $('goal').value=S.goal;
+ $('bq').classList.toggle('on',S.mode==='q');$('by').classList.toggle('on',S.mode==='y');
+}
+function patch(){
+ if(shown!==S.mode){build();return}
+ document.querySelectorAll('#rows input').forEach(el=>{if(document.activeElement===el)return;
+  const v=S[S.mode][el.dataset.i][el.dataset.k];if(String(el.value)!==String(v))el.value=v});
+ if(document.activeElement!==$('goal'))$('goal').value=S.goal;
+}
+$('goal').addEventListener('input',e=>{update(s=>{s.goal=e.target.value});$('st').textContent='저장됨'});
+$('bq').onclick=()=>{update(s=>{s.mode='q';s.sel=3});build()};
+$('by').onclick=()=>{update(s=>{s.mode='y';s.sel=3});build()};
+window.addEventListener('storage',e=>{if(e.key===KEY){S=load();patch();showNames();if(document.activeElement!==$('goalLabel'))$('goalLabel').value=GL()}});
+build();
+</script></body></html>
